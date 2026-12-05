@@ -44,6 +44,9 @@ class Grid:
         return adjacencies
 
     def get(self, rowi, columni, direction=None):
+        if rowi < 0 or columni < 0:
+            return None, None, None
+
         if direction == Direction.N:
             if rowi - 1 >= 0:
                 return self.get(rowi - 1, columni)
